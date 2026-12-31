@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Kepala Madrasah Modern | Portal Digital Terintegrasi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for elegant accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040b18',
+                            900: '#0a192f',
+                            800: '#112240',
+                            700: '#1d3557',
+                            600: '#2a4a7f',
+                        },
+                        gold: {
+                            300: '#f3e5ab',
+                            400: '#e6c25b',
+                            500: '#d4af37',
+                            600: '#aa8c2c',
+                        },
+                        crimson: {
+                            600: '#a81c2b',
+                            700: '#881320',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.7s ease-out forwards',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-hero-gradient {
+            background: linear-gradient(135deg, #040b18 0%, #0a192f 52%, #1d2d50 82%, #4a121c 100%);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(to right, #f3e5ab, #d4af37, #f5d77f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(10, 25, 47, 0.14), 0 8px 10px -6px rgba(10, 25, 47, 0.08);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1d3557;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-navy-900/90 backdrop-blur-md border-b border-gold-500/20 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="crown" class="w-6 h-6"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-bold text-sm sm:text-base tracking-wide text-white">MANAJEMEN KEPALA</span>
+                        <span class="block text-xs font-semibold tracking-widest text-gold-400">MADRASAH MODERN</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#beranda" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5 transition-colors">Beranda</a>
+                    <a href="#aplikasi" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5 transition-colors">Semua Aplikasi</a>
+                    <a href="#kategori-section" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5 transition-colors">Kategori</a>
+                    <a href="#tentang" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5 transition-colors">Tentang Portal</a>
+                    <button onclick="openSettingsModal()" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5 transition-colors flex items-center gap-1.5">
+                        <i data-lucide="settings" class="w-4 h-4"></i> Pengaturan
+                    </button>
+                </div>
+
+                <!-- Admin Button & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <button id="adminNavBtn" onclick="handleAdminNavClick()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all shadow-md border border-gold-500/40 bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-gold-400">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span id="adminNavLabel">Mode Admin</span>
+                    </button>
+
+                    <!-- Mobile menu button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-200 hover:text-gold-400 hover:bg-white/10 transition-colors">
+                        <i data-lucide="menu" id="mobileMenuIcon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-4 pt-2 pb-4 space-y-1 shadow-xl">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Beranda</a>
+            <a href="#aplikasi" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Semua Aplikasi</a>
+            <a href="#kategori-section" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Kategori</a>
+            <a href="#tentang" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Tentang Portal</a>
+            <button onclick="toggleMobileMenu(); openSettingsModal();" class="w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">
+                <i data-lucide="settings" class="w-4 h-4"></i> Pengaturan
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative bg-hero-gradient text-white pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-10 w-96 h-96 bg-crimson-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.06] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6 animate-fade-in-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-gold-400/30 text-gold-300 text-xs sm:text-sm font-medium tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                        Portal Digital Terintegrasi Berbasis AI
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        <span class="block text-white">MANAJEMEN KEPALA</span>
+                        <span class="block gold-text-gradient mt-1">MADRASAH MODERN</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        <span class="font-semibold text-gold-300 italic">"Memimpin dengan Visi, Mengelola dengan Data, Berinovasi dengan Teknologi."</span>
+                    </p>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#aplikasi" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/25 hover:from-gold-400 hover:to-gold-300 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                            Jelajahi Aplikasi
+                        </a>
+                        <a href="#tentang" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base backdrop-blur-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="info" class="w-5 h-5"></i>
+                            Tentang Portal
+                        </a>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/10 inline-flex items-center gap-3 text-left">
+                        <div class="w-1 h-10 rounded-full bg-gradient-to-b from-gold-400 to-crimson-600"></div>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider font-medium">Developed by</p>
+                            <p class="text-sm sm:text-base font-bold text-white">Muhamad Alaa Uddin, M.Pd</p>
+                            <p class="text-xs text-gold-300/90">Pengembang Portal Manajemen Kepala Madrasah Modern</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content: Official Developer Portrait -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end animate-fade-in">
+                    <div class="relative group animate-float">
+                        <!-- Gold & Crimson Decorative Frame -->
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-crimson-600 via-gold-400 to-navy-600 rounded-[2rem] blur opacity-40 group-hover:opacity-60 transition duration-500"></div>
+                        <div class="relative bg-navy-800 p-3 rounded-[2rem] border border-gold-400/40 shadow-2xl">
+                            <div class="relative w-64 sm:w-80 aspect-[3/4] rounded-[1.5rem] overflow-hidden bg-crimson-700">
+                                <img 
+                                    src="https://i.ibb.co.com/q3kMD8Gn/BG-MERAH.png" 
+                                    alt="Muhamad Alaa Uddin, M.Pd - Pengembang Portal" 
+                                    class="w-full h-full object-cover object-top"
+                                    onerror="this.src='https://placehold.co/600x800/881320/ffffff?text=Muhamad+Alaa+Uddin'"
+                                >
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-950/60 to-transparent p-5 pt-16 text-center">
+                                    <h3 class="text-base sm:text-lg font-bold text-white leading-snug">Muhamad Alaa Uddin, M.Pd</h3>
+                                    <p class="text-xs text-gold-300 font-medium mt-0.5">Pengembang Portal Digital</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Inspirational Quote Section -->
+    <section class="relative -mt-8 z-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-100 p-8 sm:p-10 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-navy-900 via-gold-500 to-crimson-600"></div>
+            <i data-lucide="quote" class="w-10 h-10 text-gold-500/30 mx-auto mb-4"></i>
+            <blockquote class="font-serif text-lg sm:text-2xl text-navy-900 leading-relaxed italic font-semibold">
+                "Madrasah Hebat Tidak Dibangun Hanya dengan Tradisi, tetapi Juga dengan Inovasi. Kepemimpinan yang Visioner, Manajemen yang Terukur, dan Teknologi yang Cerdas adalah Kunci untuk Melahirkan Pendidikan yang Bermutu."
+            </blockquote>
+            <div class="mt-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-900/5 text-navy-800 text-xs sm:text-sm font-semibold">
+                <i data-lucide="sparkles" class="w-4 h-4 text-gold-600"></i>
+                Memimpin dengan Visi, Mengelola dengan Data, Berinovasi dengan Teknologi.
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Section -->
+    <section id="aplikasi" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-gold-600 uppercase">Ekosistem Digital</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 mt-1">
+                    PUSAT APLIKASI MANAJEMEN MADRASAH
+                </h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+                    Akses terpadu menuju seluruh sistem administrasi, layanan pembelajaran berbasis AI, dan manajemen mutu madrasah dalam satu dashboard.
+                </p>
+            </div>
+
+            <!-- Admin Add Button (Visible in Admin Mode) -->
+            <div id="adminToolbar" class="hidden flex-wrap items-center gap-3">
+                <button onclick="openAppModal()" class="px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm shadow-lg flex items-center gap-2 transition-all border border-gold-500/30">
+                    <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                    Tambah Aplikasi
+                </button>
+            </div>
+        </div>
+
+        <!-- Admin Mode Status Banner -->
+        <div id="adminBanner" class="hidden mb-8 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="text-sm font-bold text-navy-900">Mode Administrator Aktif</p>
+                    <p class="text-xs text-slate-600">Anda dapat menambah, mengedit, menghapus, menonaktifkan, atau mengubah urutan kartu aplikasi.</p>
+                </div>
+            </div>
+            <button onclick="logoutAdmin()" class="px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-red-50 hover:text-red-600 hover:border-red-200 text-xs font-semibold transition-colors flex items-center gap-1.5">
+                <i data-lucide="log-out" class="w-4 h-4"></i> Keluar Admin
+            </button>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div id="kategori-section" class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 mb-8 space-y-4">
+            <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+                <!-- Search Input -->
+                <div class="relative w-full md:w-96">
+                    <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        oninput="renderApps()" 
+                        placeholder="Cari nama aplikasi atau deskripsi..." 
+                        class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 text-sm transition-all"
+                    >
+                </div>
+
+                <!-- Summary Counter -->
+                <div class="flex items-center gap-3 text-sm text-slate-600 w-full md:w-auto justify-between md:justify-end">
+                    <span class="px-3 py-1.5 rounded-lg bg-navy-900/5 font-semibold text-navy-900" id="appCountBadge">4 Aplikasi Tersedia</span>
+                </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100" id="categoryFilterContainer">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+
+        <!-- Application Cards Grid -->
+        <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+            <!-- Generated dynamically by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300 mt-6">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Aplikasi tidak ditemukan</h3>
+            <p class="text-sm text-slate-500 mt-1">Coba gunakan kata kunci lain atau pilih kategori "Semua".</p>
+        </div>
+    </section>
+
+    <!-- About Portal & Family Photo Section -->
+    <section id="tentang" class="py-20 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Madrasah Family Photo (Uncropped / Full Width Banner) -->
+                <div class="lg:col-span-7 order-2 lg:order-1">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white ring-1 ring-slate-200 bg-navy-950">
+                        <img 
+                            src="https://i.ibb.co.com/mrhH6FJh/Whats-App-Image-2026-06-21-at-15-29-53.jpg" 
+                            alt="Kebersamaan Keluarga Besar MA Raudlatut Tholibin" 
+                            class="w-full h-auto block object-contain"
+                            onerror="this.src='https://placehold.co/1200x800/0a192f/d4af37?text=Keluarga+Besar+MA+Raudlatut+Tholibin'"
+                        >
+                        <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-bold text-gold-400">Keluarga Besar MA Raudlatut Tholibin</p>
+                                <p class="text-xs text-slate-300">Sinergi, Kebersamaan, dan Dedikasi untuk Pendidikan Bermutu</p>
+                            </div>
+                            <i data-lucide="users" class="w-6 h-6 text-gold-400 shrink-0"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Description & Developer Mini Card -->
+                <div class="lg:col-span-5 order-1 lg:order-2 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest text-gold-600 uppercase">Tentang Portal</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">
+                            Transformasi Digital Tata Kelola Madrasah
+                        </h2>
+                    </div>
+
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        "Manajemen Kepala Madrasah Modern merupakan portal digital terintegrasi yang dikembangkan sebagai bentuk inovasi dalam kepemimpinan dan tata kelola pendidikan madrasah. Portal ini menghubungkan berbagai aplikasi digital untuk mendukung pengelolaan madrasah yang efektif, akuntabel, adaptif, dan berorientasi pada peningkatan mutu pendidikan."
+                    </p>
+
+                    <!-- Feature Highlights -->
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <i data-lucide="cpu" class="w-6 h-6 text-gold-600 mb-2"></i>
+                            <h4 class="font-bold text-navy-900 text-sm">Berbasis AI</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Mendukung efisiensi kerja guru & pimpinan.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <i data-lucide="layers" class="w-6 h-6 text-navy-700 mb-2"></i>
+                            <h4 class="font-bold text-navy-900 text-sm">Satu Pintu</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Semua layanan terhubung dalam 1 dashboard.</p>
+                        </div>
+                    </div>
+
+                    <!-- Developer Profile Card -->
+                    <div class="mt-6 p-4 rounded-2xl bg-navy-900 text-white flex items-center gap-4 shadow-lg border border-gold-500/30">
+                        <img 
+                            src="https://i.ibb.co.com/q3kMD8Gn/BG-MERAH.png" 
+                            alt="Muhamad Alaa Uddin, M.Pd" 
+                            class="w-16 h-20 rounded-xl object-cover object-top border-2 border-gold-400 shrink-0 bg-crimson-700"
+                            onerror="this.src='https://placehold.co/160x200/881320/ffffff?text=Foto'"
+                        >
+                        <div>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-gold-400">Pengembang Portal</span>
+                            <h4 class="font-bold text-base">Muhamad Alaa Uddin, M.Pd</h4>
+                            <p class="text-xs text-slate-300 mt-0.5">Kepala Madrasah & Inovator Pendidikan Digital</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-300 pt-14 pb-10 border-t border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 shadow-lg">
+                <i data-lucide="crown" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white tracking-wide">MANAJEMEN KEPALA MADRASAH MODERN</h3>
+                <p class="text-sm text-gold-400 italic mt-1">Memimpin dengan Visi, Mengelola dengan Data, Berinovasi dengan Teknologi.</p>
+            </div>
+            <div class="pt-4 border-t border-white/10 max-w-md mx-auto">
+                <p class="text-sm text-slate-300">Developed by <strong class="text-white">Muhamad Alaa Uddin, M.Pd</strong></p>
+                <p class="text-xs text-slate-500 mt-1">© 2026–2027. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Admin Login Modal -->
+    <div id="loginModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 animate-fade-in-up">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-navy-900">Login Administrator</h3>
+                        <p class="text-xs text-slate-500">Masukkan kata sandi pengelola portal</p>
+                    </div>
+                </div>
+                <button onclick="closeLoginModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Password Admin</label>
+                    <input type="password" id="adminPasswordInput" required placeholder="Masukkan password..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm">
+                    <p class="text-[11px] text-slate-400 mt-1.5">Default password: <span class="font-mono font-semibold text-navy-800">admin123</span></p>
+                </div>
+                <div id="loginError" class="hidden text-xs font-medium text-red-600 bg-red-50 px-3 py-2 rounded-lg border border-red-100">
+                    Password salah. Silakan coba lagi.
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeLoginModal()" class="flex-1 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors">Batal</button>
+                    <button type="submit" class="flex-1 px-4 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm shadow-md transition-colors">Masuk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add / Edit Application Modal -->
+    <div id="appModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 my-8 animate-fade-in-up">
+            <div class="flex items-center justify-between mb-6">
+                <h3 id="appModalTitle" class="text-xl font-bold text-navy-900">Tambah Aplikasi Baru</h3>
+                <button onclick="closeAppModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveApplication(event)" class="space-y-4">
+                <input type="hidden" id="editAppId">
+                
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Nama Aplikasi</label>
+                    <input type="text" id="appName" required placeholder="Contoh: E-Rapor Madrasah" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Kategori Aplikasi</label>
+                        <select id="appCategory" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm bg-white">
+                            <!-- Filled by JS -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Nama Ikon (Lucide)</label>
+                        <select id="appIcon" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm bg-white">
+                            <option value="globe">globe (Website)</option>
+                            <option value="sparkles">sparkles (AI / Generator)</option>
+                            <option value="user-plus">user-plus (PMBM / Pendaftaran)</option>
+                            <option value="bar-chart-3">bar-chart-3 (KPI / Evaluasi)</option>
+                            <option value="book-open">book-open (Kurikulum / Buku)</option>
+                            <option value="file-text">file-text (Administrasi)</option>
+                            <option value="graduation-cap">graduation-cap (Akademik)</option>
+                            <option value="wallet">wallet (Keuangan)</option>
+                            <option value="building-2">building-2 (Sarpras)</option>
+                            <option value="layout-dashboard">layout-dashboard (Dashboard)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">URL / Alamat Website</label>
+                    <input type="url" id="appUrl" required placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Deskripsi Singkat</label>
+                    <textarea id="appDesc" required rows="3" placeholder="Jelaskan fungsi utama aplikasi ini..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm"></textarea>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div>
+                        <p class="text-sm font-semibold text-navy-900">Status Aplikasi</p>
+                        <p class="text-xs text-slate-500">Tampilkan aplikasi di halaman publik</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="appActive" checked class="sr-only peer">
+                        <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gold-500"></div>
+                    </label>
+                </div>
+
+                <div class="flex gap-3 pt-3">
+                    <button type="button" onclick="closeAppModal()" class="flex-1 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors">Batal</button>
+                    <button type="submit" class="flex-1 px-4 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm shadow-md transition-colors">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="deleteModal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-100 animate-fade-in-up">
+            <div class="w-14 h-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="trash-2" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Hapus Aplikasi?</h3>
+            <p class="text-sm text-slate-500 mt-2">Aplikasi <strong id="deleteAppName" class="text-navy-900"></strong> akan dihapus dari dashboard. Tindakan ini tidak dapat dibatalkan.</p>
+            <div class="flex gap-3 mt-6">
+                <button onclick="closeDeleteModal()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">Batal</button>
+                <button onclick="confirmDeleteApp()" class="flex-1 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-md">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 animate-fade-in-up">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-bold text-navy-900">Pengaturan Portal</h3>
+                <button onclick="closeSettingsModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-sm text-slate-600">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <p class="font-bold text-navy-900 mb-1">Status Penyimpanan</p>
+                    <p class="text-xs">Saat ini menggunakan penyimpanan sementara sesi (in-memory) untuk keamanan dan kecepatan uji coba. Data awal otomatis dimuat saat halaman dibuka.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <p class="font-bold text-navy-900 mb-1">Reset Data ke Bawaan</p>
+                    <p class="text-xs mb-3">Kembalikan daftar aplikasi ke 4 aplikasi resmi awal.</p>
+                    <button onclick="resetToDefaultApps()" class="w-full px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-navy-900 font-semibold text-xs transition-colors">Reset Daftar Aplikasi</button>
+                </div>
+            </div>
+            <button onclick="closeSettingsModal()" class="w-full mt-6 px-4 py-3 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[80] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-gold-500/40 flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400"></i>
+            <span id="toastMessage" class="text-sm font-medium">Berhasil disimpan!</span>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // Categories list
+        const CATEGORIES = [
+            "Semua",
+            "Manajemen Madrasah",
+            "Administrasi Guru",
+            "Pembelajaran Berbasis AI",
+            "Kesiswaan dan PMBM",
+            "Keuangan dan Sarana Prasarana",
+            "Kurikulum",
+            "Evaluasi dan Monitoring",
+            "Lainnya"
+        ];
+
+        // Default official apps
+        const DEFAULT_APPS = [
+            {
+                id: 'app-1',
+                name: 'Website MA Robin',
+                category: 'Manajemen Madrasah',
+                description: 'Website resmi MA Raudlatut Tholibin sebagai pusat informasi, profil, dan layanan madrasah.',
+                url: 'https://ma-raudlatut-tholibin-pakis.vercel.app/',
+                icon: 'globe',
+                active: true
+            },
+            {
+                id: 'app-2',
+                name: 'Generate Perangkat Pembelajaran',
+                category: 'Pembelajaran Berbasis AI',
+                description: 'Aplikasi berbasis AI untuk membantu guru menyusun dan menghasilkan perangkat pembelajaran secara praktis.',
+                url: 'https://sites.google.com/view/generator-perangkat-kbc/generator-perangkat-pembelajaran-kbc',
+                icon: 'sparkles',
+                active: true
+            },
+            {
+                id: 'app-3',
+                name: 'PMBM Online',
+                category: 'Kesiswaan dan PMBM',
+                description: 'Sistem Penerimaan Murid Baru Madrasah secara online untuk mempermudah proses pendaftaran dan pengelolaan calon peserta didik.',
+                url: 'https://muhamadalaauddin-coder.github.io/PMBM-MA-ROBIN-2027-2028/',
+                icon: 'user-plus',
+                active: true
+            },
+            {
+                id: 'app-4',
+                name: 'Administrasi Guru & KPI - MA Raudlatut Tholibin',
+                category: 'Administrasi Guru',
+                description: 'Sistem administrasi guru dan pengukuran Key Performance Indicator (KPI) untuk membantu monitoring kinerja, kedisiplinan, dan profesionalitas tenaga pendidik.',
+                url: 'https://administrasi-guru-kpi-ma-raudlatut-tholibin-1.ai.studio/',
+                icon: 'bar-chart-3',
+                active: true
+            }
+        ];
+
+        // App State (in-memory)
+        let apps = JSON.parse(JSON.stringify(DEFAULT_APPS));
+        let selectedCategory = "Semua";
+        let isAdmin = false;
+        let adminPassword = "admin123";
+        let deleteTargetId = null;
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            populateCategorySelect();
+            renderCategoryFilters();
+            renderApps();
+            lucide.createIcons();
+        });
+
+        // Show Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Populate Category Dropdown in Modal
+        function populateCategorySelect() {
+            const select = document.getElementById('appCategory');
+            select.innerHTML = '';
+            CATEGORIES.filter(c => c !== "Semua").forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = cat;
+                select.appendChild(opt);
+            });
+        }
+
+        // Render Category Filter Pills
+        function renderCategoryFilters() {
+            const container = document.getElementById('categoryFilterContainer');
+            container.innerHTML = '';
+            CATEGORIES.forEach(cat => {
+                const btn = document.createElement('button');
+                const isActive = selectedCategory === cat;
+                btn.className = `px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+                    isActive 
+                    ? 'bg-navy-900 text-gold-400 border-navy-900 shadow-sm' 
+                    : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-gold-400 hover:text-navy-900'
+                }`;
+                btn.textContent = cat;
+                btn.onclick = () => {
+                    selectedCategory = cat;
+                    renderCategoryFilters();
+                    renderApps();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        // Render Application Cards
+        function renderApps() {
+            const grid = document.getElementById('appsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            // Filter apps
+            const filtered = apps.filter(app => {
+                if (!isAdmin && !app.active) return false;
+                const matchCategory = selectedCategory === "Semua" || app.category === selectedCategory;
+                const matchSearch = app.name.toLowerCase().includes(searchQuery) || 
+                                    app.description.toLowerCase().includes(searchQuery) ||
+                                    app.category.toLowerCase().includes(searchQuery);
+                return matchCategory && matchSearch;
+            });
+
+            // Update count badge
+            document.getElementById('appCountBadge').textContent = `${filtered.length} Aplikasi Tersedia`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map((app, index) => {
+                const actualIndex = apps.findIndex(a => a.id === app.id);
+                const inactiveBadge = !app.active 
+                    ? `<span class="px-2 py-0.5 rounded-md bg-red-100 text-red-700 text-[10px] font-bold">Nonaktif</span>` 
+                    : '';
+
+                const adminControls = isAdmin ? `
+                    <div class="flex items-center justify-between pt-3 mt-3 border-t border-slate-100">
+                        <div class="flex items-center gap-1">
+                            <button onclick="moveApp('${app.id}', -1)" ${actualIndex === 0 ? 'disabled' : ''} title="Geser ke kiri/atas" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-navy-900 disabled:opacity-30">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="moveApp('${app.id}', 1)" ${actualIndex === apps.length - 1 ? 'disabled' : ''} title="Geser ke kanan/bawah" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-navy-900 disabled:opacity-30">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="openAppModal('${app.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold flex items-center gap-1 transition-colors">
+                                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
+                            </button>
+                            <button onclick="openDeleteModal('${app.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold flex items-center gap-1 transition-colors">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="bg-white rounded-3xl p-6 border ${!app.active ? 'border-red-200 opacity-75' : 'border-slate-200/80'} shadow-sm card-hover flex flex-col justify-between h-full">
+                        <div>
+                            <!-- Top Row: Icon & Category -->
+                            <div class="flex items-start justify-between gap-3 mb-5">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-700 text-gold-400 flex items-center justify-center shadow-lg shadow-navy-900/15 shrink-0">
+                                    <i data-lucide="${app.icon || 'globe'}" class="w-7 h-7"></i>
+                                </div>
+                                <div class="flex flex-col items-end gap-1">
+                                    <span class="px-2.5 py-1 rounded-full bg-gold-500/10 text-navy-900 border border-gold-500/30 text-[10px] font-bold tracking-wide text-right leading-tight">
+                                        ${app.category}
+                                    </span>
+                                    ${inactiveBadge}
+                                </div>
+                            </div>
+
+                            <!-- Title & Desc -->
+                            <h3 class="text-lg font-bold text-navy-900 leading-snug mb-2">
+                                ${app.name}
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                                ${app.description}
+                            </p>
+                        </div>
+
+                        <div>
+                            <!-- Action Button -->
+                            <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white hover:text-gold-400 font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all shadow-md group">
+                                <span>Buka Aplikasi</span>
+                                <i data-lucide="external-link" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                            </a>
+                            ${adminControls}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Move App Order
+        function moveApp(id, direction) {
+            const idx = apps.findIndex(a => a.id === id);
+            if (idx === -1) return;
+            const targetIdx = idx + direction;
+            if (targetIdx < 0 || targetIdx >= apps.length) return;
+            
+            const temp = apps[idx];
+            apps[idx] = apps[targetIdx];
+            apps[targetIdx] = temp;
+            renderApps();
+            showToast("Urutan aplikasi berhasil diperbarui");
+        }
+
+        // Admin Auth Handlers
+        function handleAdminNavClick() {
+            if (isAdmin) {
+                logoutAdmin();
+            } else {
+                document.getElementById('adminPasswordInput').value = '';
+                document.getElementById('loginError').classList.add('hidden');
+                document.getElementById('loginModal').classList.remove('hidden');
+            }
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function submitAdminLogin(e) {
+            e.preventDefault();
+            const val = document.getElementById('adminPasswordInput').value;
+            if (val === adminPassword) {
+                isAdmin = true;
+                closeLoginModal();
+                updateAdminUI();
+                showToast("Berhasil masuk ke Mode Administrator");
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            updateAdminUI();
+            showToast("Keluar dari Mode Administrator");
+        }
+
+        function updateAdminUI() {
+            const toolbar = document.getElementById('adminToolbar');
+            const banner = document.getElementById('adminBanner');
+            const navLabel = document.getElementById('adminNavLabel');
+            const navBtn = document.getElementById('adminNavBtn');
+
+            if (isAdmin) {
+                toolbar.classList.remove('hidden');
+                toolbar.classList.add('flex');
+                banner.classList.remove('hidden');
+                navLabel.textContent = "Keluar Admin";
+                navBtn.classList.add('bg-gold-500', 'text-navy-950');
+                navBtn.classList.remove('bg-navy-800', 'text-gold-400');
+            } else {
+                toolbar.classList.add('hidden');
+                toolbar.classList.remove('flex');
+                banner.classList.add('hidden');
+                navLabel.textContent = "Mode Admin";
+                navBtn.classList.remove('bg-gold-500', 'text-navy-950');
+                navBtn.classList.add('bg-navy-800', 'text-gold-400');
+            }
+            renderApps();
+        }
+
+        // Add / Edit App Modal Handlers
+        function openAppModal(id = null) {
+            const title = document.getElementById('appModalTitle');
+            if (id) {
+                const app = apps.find(a => a.id === id);
+                if (!app) return;
+                title.textContent = "Edit Aplikasi";
+                document.getElementById('editAppId').value = app.id;
+                document.getElementById('appName').value = app.name;
+                document.getElementById('appCategory').value = app.category;
+                document.getElementById('appIcon').value = app.icon || 'globe';
+                document.getElementById('appUrl').value = app.url;
+                document.getElementById('appDesc').value = app.description;
+                document.getElementById('appActive').checked = app.active;
+            } else {
+                title.textContent = "Tambah Aplikasi Baru";
+                document.getElementById('editAppId').value = '';
+                document.getElementById('appName').value = '';
+                document.getElementById('appCategory').value = 'Manajemen Madrasah';
+                document.getElementById('appIcon').value = 'globe';
+                document.getElementById('appUrl').value = '';
+                document.getElementById('appDesc').value = '';
+                document.getElementById('appActive').checked = true;
+            }
+            document.getElementById('appModal').classList.remove('hidden');
+        }
+
+        function closeAppModal() {
+            document.getElementById('appModal').classList.add('hidden');
+        }
+
+        function saveApplication(e) {
+            e.preventDefault();
+            const id = document.getElementById('editAppId').value;
+            const appData = {
+                id: id || 'app-' + Date.now(),
+                name: document.getElementById('appName').value.trim(),
+                category: document.getElementById('appCategory').value,
+                icon: document.getElementById('appIcon').value,
+                url: document.getElementById('appUrl').value.trim(),
+                description: document.getElementById('appDesc').value.trim(),
+                active: document.getElementById('appActive').checked
+            };
+
+            if (id) {
+                const idx = apps.findIndex(a => a.id === id);
+                if (idx !== -1) apps[idx] = appData;
+                showToast("Perubahan aplikasi berhasil disimpan!");
+            } else {
+                apps.push(appData);
+                showToast("Aplikasi baru berhasil ditambahkan!");
+            }
+
+            closeAppModal();
+            renderApps();
+        }
+
+        // Delete Modal Handlers
+        function openDeleteModal(id) {
+            const app = apps.find(a => a.id === id);
+            if (!app) return;
+            deleteTargetId = id;
+            document.getElementById('deleteAppName').textContent = app.name;
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            deleteTargetId = null;
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+
+        function confirmDeleteApp() {
+            if (!deleteTargetId) return;
+            apps = apps.filter(a => a.id !== deleteTargetId);
+            closeDeleteModal();
+            renderApps();
+            showToast("Aplikasi berhasil dihapus");
+        }
+
+        // Settings Modal
+        function openSettingsModal() {
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        function resetToDefaultApps() {
+            apps = JSON.parse(JSON.stringify(DEFAULT_APPS));
+            selectedCategory = "Semua";
+            document.getElementById('searchInput').value = '';
+            renderCategoryFilters();
+            renderApps();
+            closeSettingsModal();
+            showToast("Daftar aplikasi dikembalikan ke bawaan");
+        }
+    </script>
+</body>
+</html>
